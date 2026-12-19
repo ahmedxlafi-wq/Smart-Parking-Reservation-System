@@ -1,10 +1,10 @@
-
+﻿
 import sqlite3
 from pathlib import Path
 from getpass import getpass
 from werkzeug.security import generate_password_hash
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE = BASE_DIR / "database" / "parking.db"
 
 email = input("Enter your registered email: ").strip()

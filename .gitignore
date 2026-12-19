@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .env
 .git/
+database/parking.db
+database/parking_backup.db

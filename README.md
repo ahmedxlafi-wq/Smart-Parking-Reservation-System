@@ -1,40 +1,119 @@
-# Stage 3 Reference & MVP Structure (CRUD, Testing & GitHub)
+# Smart Parking Reservation System
 
-**Course:** Software Engineering (901341) — Al al-Bayt University  
-**College & Department:** Prince Al Hussein bin Abdullah College for IT — Computer Science Department  
-**Instructor Account:** `dromali123-lang` (`https://github.com/dromali123-lang`)  
-**Stage:** Stage 3 — Software Implementation and Testing (Week 3 | Weight: 7%)
+## Project Overview
+The Smart Parking Reservation System is a web-based application that allows users to view available parking slots, create reservations, manage their bookings, and allows administrators to manage parking slots.
 
----
+**Course:** Software Engineering (901341)
+**Section:** S1
 
-## 1. Purpose & MVP Scope Boundaries
-This repository provides a clean reference layout for **Stage 3 (Implementation and Testing — 7% weight)**. Teams must translate approved Stage 1 requirements (`FR-1` to `FR-5`, `NFR-1` to `NFR-5`) and Stage 2 designs (`3-Tier Architecture`, `ER Diagram`, and `UI Mockups`) into working core `CRUD` operations within a concise **MVP** scope:
-- **Scope Limit:** **3–4 relational tables** and **4–5 core CRUD features** (`FR-1` to `FR-5`) without unnecessary complexity or out-of-scope expansion prior to Stage 4.
-- **3-Tier Separation:** Keep Presentation (Tier-1), Business Logic (Tier-2), and Data/Database (Tier-3) cleanly organized.
+## Technologies Used
+- Python
+- Flask
+- SQLite
+- HTML
+- Pytest
+- Werkzeug Password Hashing
 
-### Five Core CRUD Workflows (`FR-1` to `FR-5`)
-1. **Authentication & Roles (`FR-1`):** User/Admin sign-in verification and role-based access control.
-2. **Browse & Search / Read (`FR-2`):** Query and display available records/resources accurately.
-3. **Create (`FR-3`):** Create new records/transactions linked to users and resources with availability checks.
-4. **Update / Cancel (`FR-4`):** Update existing records or cancel transactions with consistent state/balance updates.
-5. **Manage & Reports / Admin (`FR-5`):** Admin record management and summary reports reflecting database state.
+## Main Features
 
----
+- **FR-1 – User Registration and Login:** Users can register and log in securely. The system supports User and Admin roles.
+- **FR-2 – View Parking Slots:** Users can view parking slots and their availability.
+- **FR-3 – Create Reservations:** Users can reserve available parking slots. The system prevents overlapping reservations.
+- **FR-4 – Manage Reservations:** Users can view, edit, and cancel their reservations.
+- **FR-5 – Admin Management:** Administrators can add, edit, update the status of, and delete parking slots when no reservation records are associated with them.
 
-## 2. Reference Repository Structure
+## Non-Functional Requirements
+
+- **NFR-1 – Usability:** The system shall provide a simple and user-friendly interface.
+- **NFR-2 – Performance:** The system shall respond to user requests within a reasonable time.
+- **NFR-3 – Security:** The system shall protect user accounts and prevent unauthorized access.
+- **NFR-4 – Reliability:** The system shall maintain accurate reservation data and prevent conflicting reservations for the same parking slot and time period.
+
+## Database Design
+The system uses SQLite and includes three main tables:
+
+1. Users
+2. Parking_Slots
+3. Reservations
+
+The database schema is available in `database/schema.sql`.
+
+## Project Structure
+
+- `src/` – Application source code and admin scripts.
+- `templates/` – HTML pages.
+- `database/` – Database schema.
+- `tests/` – Automated tests.
+- `requirements.txt` – Required Python packages.
+
+## Installation and Setup
+
+1. Clone or download the repository.
+2. Open the project folder in a terminal.
+3. Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Run the application:
+
+```bash
+python src/app.py
+```
+
+5. Open the application in your browser at:
+
 ```text
-se901341-stage3-mvp-template/
-├── README.md
-├── database/
-│   └── schema.sql
-├── src/
-│   ├── auth/
-│   │   └── login_sample.py
-│   ├── catalog/
-│   │   └── search_sample.py
-│   ├── transactions/
-│   │   └── crud_sample.py
-│   └── admin/
-│       └── reports_sample.py
-└── tests/
-    └── test_mvp_sample.py
+http://127.0.0.1:5000
+```
+
+The database is initialized automatically when the application starts.
+
+## Creating an Admin Account
+
+1. Register a normal user through the application.
+2. Stop the running application.
+3. Run:
+
+```bash
+python src/create_admin.py
+```
+
+4. Enter the registered user's email address.
+5. Restart the application and log in using that account.
+
+## Running Tests
+
+Run the automated tests using:
+
+```bash
+python -m pytest tests/ -v
+```
+
+**Latest test result:** 5 tests passed.
+
+The tests cover:
+- User CRUD operations.
+- Parking slot CRUD operations.
+- Reservation CRUD operations.
+- Prevention of overlapping reservations during insertion and updating.
+
+## Short User Guide
+
+### User
+1. Register a new account or log in.
+2. View available parking slots.
+3. Select a slot and create a reservation.
+4. Open My Reservations to view, edit, or cancel bookings.
+
+### Admin
+1. Log in using an administrator account.
+2. Open the Admin Dashboard.
+3. Add new parking slots or edit existing ones.
+4. Change parking slot status.
+5. Delete parking slots only when they have no reservation records.
+
+## GitHub Repository
+
+https://github.com/ahmedxlafi-wq/Smart-Parking-Reservation-System

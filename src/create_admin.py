@@ -1,8 +1,8 @@
-
+﻿
 import sqlite3
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE = BASE_DIR / "database" / "parking.db"
 
 email = input("Enter your registered email: ").strip()

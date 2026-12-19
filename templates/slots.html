@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Parking Slots</title>
+</head>
+<body>
+
+    <h1>Available Parking Slots</h1>
+
+    <p>Welcome {{ session["name"] }}</p>
+    <p>Reservations are available for today only.</p>
+
+    <h2>Search Available Slots</h2>
+
+    <form method="GET" action="{{ url_for('slots') }}">
+        <label>Start Time:</label>
+        <input type="time" name="start_time"
+               value="{{ start_time }}" required>
+
+        <label>End Time:</label>
+        <input type="time" name="end_time"
+               value="{{ end_time }}" required>
+
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <h2>Parking Slots</h2>
+
+    {% if parking_slots %}
+        {% for slot in parking_slots %}
+
+            <div>
+                <h3>Slot {{ slot["Slot_Number"] }}</h3>
+
+                <p>Location: {{ slot["Location"] }}</p>
+                <p>Status: {{ slot["Status"] }}</p>
+
+                <h4>Book This Slot</h4>
+
+                <form method="POST"
+                      action="{{ url_for('book_slot', slot_id=slot['Slot_ID']) }}">
+
+                    <label>Start Time:</label>
+                    <input type="time" name="start_time"
+                           value="{{ start_time }}" required>
+
+                    <label>End Time:</label>
+                    <input type="time" name="end_time"
+                           value="{{ end_time }}" required>
+
+                    <button type="submit">Book Now</button>
+                </form>
+            </div>
+
+            <hr>
+
+        {% endfor %}
+    {% else %}
+        <p>No available parking slots found.</p>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    <br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

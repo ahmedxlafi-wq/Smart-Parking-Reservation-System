@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Reservation</title>
+</head>
+<body>
+
+    <h1>Edit Reservation</h1>
+
+    <p>Reservation ID: {{ reservation["Reservation_ID"] }}</p>
+
+    <form method="POST">
+
+        <label>Start Time:</label>
+        <input
+            type="time"
+            name="start_time"
+            value="{{ reservation['Start_Time'] }}"
+            required
+        >
+
+        <br><br>
+
+        <label>End Time:</label>
+        <input
+            type="time"
+            name="end_time"
+            value="{{ reservation['End_Time'] }}"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('my_reservations') }}">Back to My Reservations</a>
+
+</body>
+</html>

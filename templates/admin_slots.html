@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Parking Slots</title>
+</head>
+<body>
+
+    <h1>Manage Parking Slots</h1>
+
+    <h2>Add New Parking Slot</h2>
+
+    <form method="POST" action="{{ url_for('add_parking_slot') }}">
+        <label>Slot Number:</label>
+        <input type="text" name="slot_number" required>
+        <br><br>
+
+        <label>Location:</label>
+        <input type="text" name="location" required>
+        <br><br>
+
+        <button type="submit">Add Slot</button>
+    </form>
+
+    <hr>
+
+    <h2>All Parking Slots</h2>
+
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Slot Number</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th>Change Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for slot in parking_slots %}
+        <tr>
+            <td>{{ slot["Slot_ID"] }}</td>
+            <td>{{ slot["Slot_Number"] }}</td>
+            <td>{{ slot["Location"] }}</td>
+            <td>{{ slot["Status"] }}</td>
+
+            <td>
+                <form method="POST"
+                      action="{{ url_for('change_parking_slot_status', slot_id=slot['Slot_ID']) }}">
+
+                    <select name="status">
+                        <option value="Available"
+                            {% if slot["Status"] == "Available" %}selected{% endif %}>
+                            Available
+                        </option>
+
+                        <option value="Maintenance"
+                            {% if slot["Status"] == "Maintenance" %}selected{% endif %}>
+                            Maintenance
+                        </option>
+                    </select>
+
+                    <button type="submit">Update Status</button>
+                </form>
+            </td>
+
+            <td>
+                <a href="{{ url_for('edit_parking_slot', slot_id=slot['Slot_ID']) }}">
+                    Edit
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('delete_parking_slot', slot_id=slot['Slot_ID']) }}"
+                      style="display:inline;">
+
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+    <br>
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

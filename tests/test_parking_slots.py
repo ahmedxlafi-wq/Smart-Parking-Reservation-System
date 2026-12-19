@@ -1,8 +1,8 @@
-
+﻿
 import sqlite3
 from pathlib import Path
 
-DATABASE = Path(__file__).resolve().parent / "database" / "parking.db"
+DATABASE = Path(__file__).resolve().parent.parent / "database" / "parking.db"
 
 def test_parking_slots_crud():
     conn = sqlite3.connect(DATABASE)

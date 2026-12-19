@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Reservations</title>
+</head>
+<body>
+
+    <h1>My Reservations</h1>
+
+    <p>Welcome {{ session["name"] }}</p>
+
+    {% if reservations %}
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Reservation ID</th>
+                <th>Parking Slot</th>
+                <th>Location</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for reservation in reservations %}
+            <tr>
+                <td>{{ reservation["Reservation_ID"] }}</td>
+                <td>{{ reservation["Slot_Number"] }}</td>
+                <td>{{ reservation["Location"] }}</td>
+                <td>{{ reservation["Reservation_Date"] }}</td>
+                <td>{{ reservation["Start_Time"] }}</td>
+                <td>{{ reservation["End_Time"] }}</td>
+                <td>{{ reservation["Reservation_Status"] }}</td>
+
+                <td>
+                    {% if reservation["Reservation_Status"] == "Active" %}
+                        <a href="{{ url_for('edit_reservation', reservation_id=reservation['Reservation_ID']) }}">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                              action="{{ url_for('cancel_reservation', reservation_id=reservation['Reservation_ID']) }}"
+                              style="display:inline;">
+
+                            <button type="submit"
+                                    onclick="return confirm('Are you sure you want to cancel this reservation?');">
+                                Cancel
+                            </button>
+                        </form>
+                    {% else %}
+                        No Actions
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    {% else %}
+        <p>You have no reservations yet.</p>
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('slots') }}">View Parking Slots</a>
+    <br>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+</body>
+</html>

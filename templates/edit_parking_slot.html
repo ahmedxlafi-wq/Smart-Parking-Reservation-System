@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Parking Slot</title>
+</head>
+<body>
+
+    <h1>Edit Parking Slot</h1>
+
+    <p>Parking Slot ID: {{ slot["Slot_ID"] }}</p>
+
+    <form method="POST">
+
+        <label>Slot Number:</label>
+        <input type="text"
+               name="slot_number"
+               value="{{ slot['Slot_Number'] }}"
+               required>
+
+        <br><br>
+
+        <label>Location:</label>
+        <input type="text"
+               name="location"
+               value="{{ slot['Location'] }}"
+               required>
+
+        <br><br>
+
+        <button type="submit">Save Changes</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('admin_slots') }}">Back to Manage Parking Slots</a>
+
+</body>
+</html>
